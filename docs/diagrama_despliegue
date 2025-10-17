@@ -1,0 +1,30 @@
+          ┌──────────────────────────────┐
+          │        Usuario final         │
+          │  (navegador web HTTP/80)     │
+          └──────────────┬───────────────┘
+                         │
+                         ▼
+           ┌────────────────────────────┐
+           │   Servicio NodePort (32080)│
+           │   "crud-service"           │
+           └──────────────┬─────────────┘
+                         │
+                         ▼
+          ┌──────────────────────────────┐
+          │   Pods App (replicas=2)      │
+          │   "crud-clientes"            │
+          │   PHP + Apache + MySQLi      │
+          └──────────────┬───────────────┘
+                         │
+                         ▼
+           ┌────────────────────────────┐
+           │   Servicio ClusterIP       │
+           │   "mysql-service"          │
+           └──────────────┬─────────────┘
+                         │
+                         ▼
+          ┌────────────────────────────┐
+          │   Pod MySQL (Deployment)   │
+          │   /var/lib/mysql  → PVC    │
+          │   PersistentVolumeClaim    │
+          └────────────────────────────┘
